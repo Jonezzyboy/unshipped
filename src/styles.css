@@ -490,6 +490,7 @@ a:hover { text-decoration: underline; }
 .rel-success .tick { color: var(--ok); }
 #rel-success-msg { margin: 0; font-weight: 550; }
 #rel-close-hint { margin: 0.4rem 0 0; }
+.rel-links { display: flex; align-items: center; gap: 0.75rem; }
 
 /* Signature: the cargo lamp. Heat scales with how much is waiting. */
 .lamp {
