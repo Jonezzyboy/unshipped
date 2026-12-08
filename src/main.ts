@@ -1119,15 +1119,17 @@ function showReleaseSuccess(repo: Repo, tag: string, url: string) {
 
   const link = $<HTMLAnchorElement>("rel-done-link");
   link.href = url;
+  link.textContent = url.replace(/^https?:\/\//, "");
   // Opening the release cancels the countdown — the dialog shouldn't vanish mid-read.
   link.onclick = (e) => { e.preventDefault(); cancelAutoClose(); $("rel-close-hint").textContent = ""; openUrl(url); };
 
   const copy = $<HTMLButtonElement>("rel-copy-link");
-  copy.textContent = "Copy URL";
+  copy.className = "ghost";
   copy.onclick = async () => {
     cancelAutoClose();
-    $("rel-close-hint").textContent = "";
-    copy.textContent = await navigator.clipboard.writeText(url).then(() => "Copied", () => "Copy failed");
+    const ok = await navigator.clipboard.writeText(url).then(() => true, () => false);
+    copy.classList.add(ok ? "copied" : "failed");
+    $("rel-close-hint").textContent = ok ? "Copied" : "Copy failed";
   };
 
   startAutoClose($("rel-close-hint"), $<HTMLDialogElement>("release-dialog"));
