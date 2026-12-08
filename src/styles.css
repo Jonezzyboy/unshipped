@@ -490,7 +490,38 @@ a:hover { text-decoration: underline; }
 .rel-success .tick { color: var(--ok); }
 #rel-success-msg { margin: 0; font-weight: 550; }
 #rel-close-hint { margin: 0.4rem 0 0; }
-.rel-links { display: flex; align-items: center; gap: 0.75rem; }
+.rel-url {
+  display: flex;
+  align-items: center;
+  width: min(100%, 24rem);
+  padding: 2px 2px 2px 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+#rel-done-link {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left;
+  font-size: 0.8rem;
+}
+#rel-copy-link {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  color: var(--muted);
+}
+#rel-copy-link:hover { color: var(--text); background: var(--surface-2); }
+#rel-copy-link .icon-done, #rel-copy-link.copied .icon-copy { display: none; }
+#rel-copy-link.copied .icon-done { display: block; }
+#rel-copy-link.copied { color: var(--ok); }
+#rel-copy-link.failed { color: var(--err); }
 
 /* Signature: the cargo lamp. Heat scales with how much is waiting. */
 .lamp {
